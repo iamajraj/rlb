@@ -1,0 +1,25 @@
+# rlb configuration
+
+# Address to bind the load balancer
+bind = "0.0.0.0:8080"
+
+# Load balancing algorithm
+# Options: round-robin, least-connections, weighted-round-robin, random
+algorithm = "round-robin"
+
+# Health check settings
+health_check_interval_secs = 5
+health_check_timeout_secs = 3
+
+# Backend servers
+[[backends]]
+address = "127.0.0.1:3001"
+weight = 1
+
+[[backends]]
+address = "127.0.0.1:3002"
+weight = 2
+
+[[backends]]
+address = "127.0.0.1:3003"
+weight = 1
